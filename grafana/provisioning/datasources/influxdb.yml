@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: InfluxDB-Drone
+    uid: influxdb-drone
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    editable: true
+    jsonData:
+      version: Flux
+      organization: factory
+      defaultBucket: drone_data
+      tlsSkipVerify: true
+    secureJsonData:
+      token: my-token

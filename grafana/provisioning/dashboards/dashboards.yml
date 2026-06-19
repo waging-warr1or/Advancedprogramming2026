@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: Drone Production Dashboards
+    orgId: 1
+    folder: Drone Factory
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards

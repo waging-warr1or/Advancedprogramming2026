@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone Production Line Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Drone Production Line</h1>
+    <p>Advanced Programming Project - Applied Mechatronics</p>
+  </header>
+
+  <nav>
+    <a href="#concept">Concept</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#tools">Tools</a>
+    <a href="#ai">AI Use</a>
+    <a href="#run">Run</a>
+  </nav>
+
+  <main>
+    <section id="concept" class="card">
+      <h2>Project Concept</h2>
+      <p>
+        This project simulates a drone manufacturing production line. The product is assembled from
+        a drone frame, propeller set, landing legs, battery pack, and flight controller CPU. Every
+        component is produced, checked by quality control, stored in a buffer bin, assembled into a
+        drone, inspected, and then packaged.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Production Stages</h2>
+      <ol>
+        <li>Frame/body manufacturing and QC</li>
+        <li>Propeller set manufacturing and QC</li>
+        <li>Landing legs manufacturing and QC</li>
+        <li>Battery pack manufacturing and QC</li>
+        <li>Flight controller CPU manufacturing and QC</li>
+        <li>Drone assembly, final QC, packaging, and shipping</li>
+      </ol>
+    </section>
+
+    <section id="architecture" class="card">
+      <h2>Architecture</h2>
+      <p>
+        The backend is written in Python and contains the production logic. The desktop HMI is built
+        with Tkinter and provides Start, Stop, Reset, counters, machine state, a pipeline diagram,
+        and a rejection log. A separate telemetry producer writes data to InfluxDB, and Grafana is
+        used to visualize machine state, battery temperature, total drones, and defects.
+      </p>
+      <div class="diagram">
+        Python Backend -> Tkinter HMI<br />
+        Python Producer -> InfluxDB -> Grafana Dashboard
+      </div>
+    </section>
+
+    <section id="tools" class="card">
+      <h2>Tools Used</h2>
+      <ul>
+        <li>VS Code for development</li>
+        <li>Git and GitHub for version control</li>
+        <li>Docker for running InfluxDB and Grafana</li>
+        <li>Python for backend and HMI</li>
+        <li>InfluxDB for time-series data storage</li>
+        <li>Grafana for dashboard visualization</li>
+      </ul>
+    </section>
+
+    <section id="ai" class="card">
+      <h2>AI Tool Use</h2>
+      <p>
+        AI tools were used to support code generation, debugging, documentation, and restructuring
+        the production line from a sample product into a drone-specific implementation. The generated
+        code was reviewed, renamed, corrected, and tested.
+      </p>
+    </section>
+
+    <section id="run" class="card">
+      <h2>How to Run</h2>
+      <pre><code>python hmi.py</code></pre>
+      <p>For Grafana telemetry:</p>
+      <pre><code>docker compose up -d
+python telemetry/producer.py</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Drone Production Line - Advanced Programming Project</p>
+  </footer>
+</body>
+</html>

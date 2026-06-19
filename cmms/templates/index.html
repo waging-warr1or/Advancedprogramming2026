@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Drone CMMS Maintenance Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">CMMS / Maintenance View</p>
+      <h1>Drone Line Maintenance Dashboard</h1>
+      <p>Maintenance status for the drone production line, separated from the operator HMI.</p>
+    </header>
+
+    <section class="health">
+      <article class="status {{ health.status|lower }}">
+        <span>Line Status</span>
+        <strong>{{ health.status }}</strong>
+      </article>
+      <article><span>Battery Temp</span><strong>{{ health.battery_temp }} °C</strong></article>
+      <article><span>Defect Rate</span><strong>{{ health.defect_rate }}%</strong></article>
+      <article><span>Runtime</span><strong>{{ health.runtime_hours }} h</strong></article>
+      <article><span>Cooling Load</span><strong>{{ health.cooling_load }}%</strong></article>
+    </section>
+
+    <section class="grid">
+      <section class="panel">
+        <h2>Work Orders</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Asset</th><th>Issue</th><th>Priority</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+            <tr>
+              <td>#{{ order.id }}</td>
+              <td>{{ order.asset }}</td>
+              <td>{{ order.issue }}</td>
+              <td><span class="pill">{{ order.priority }}</span></td>
+              <td>{{ order.status }}</td>
+              <td>{% if order.status != 'Closed' %}<a href="{{ url_for('close_order', order_id=order.id) }}">close</a>{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="panel form-panel">
+        <h2>Create Maintenance Order</h2>
+        <form method="post" action="{{ url_for('add_order') }}">
+          <label>Asset<input name="asset" value="Battery station" /></label>
+          <label>Issue<input name="issue" value="Inspect station after alarm" /></label>
+          <label>Priority
+            <select name="priority">
+              <option>Low</option><option selected>Medium</option><option>High</option>
+            </select>
+          </label>
+          <button type="submit">Create Order</button>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

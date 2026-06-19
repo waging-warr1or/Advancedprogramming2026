@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>Drone Production Line | Taym Aouda</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+</head>
+<body class="is-preload">
+  <div id="page-wrapper">
+    <header id="header">
+      <h1><a href="index.html">Taym Aouda</a></h1>
+      <nav><a href="#menu">Menu</a></nav>
+    </header>
+
+    <nav id="menu">
+      <div class="inner">
+        <h2>Menu</h2>
+        <ul class="links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="drone-production-line.html">Drone Production Line</a></li>
+        </ul>
+        <a href="#" class="close">Close</a>
+      </div>
+    </nav>
+
+    <section id="wrapper">
+      <header>
+        <div class="inner">
+          <h2>Drone Production Line</h2>
+          <p>Python HMI, production backend, InfluxDB telemetry, Grafana dashboard, and CMMS maintenance view.</p>
+        </div>
+      </header>
+
+      <div class="wrapper">
+        <div class="inner">
+          <section class="features">
+            <article>
+              <a href="#" class="image"><img src="images/drone-production-cover.svg" alt="Drone production line preview" /></a>
+              <h3 class="major">Project Overview</h3>
+              <p>
+                This project simulates a smart factory line that assembles compact drones from five main components:
+                frame, propellers, landing legs, battery pack, and flight controller CPU. Each component is produced,
+                checked by quality control, buffered in bins, assembled, inspected, packaged, and shipped.
+              </p>
+            </article>
+            <article>
+              <h3 class="major">Production Flow</h3>
+              <p>
+                The HMI visualizes the process using a station pipeline. Boxes light up step-by-step from manufacturing
+                to QC, bin storage, drone assembly, final inspection, packaging, and shipping. The target is set to
+                1000 successful drones for a longer demonstration run.
+              </p>
+            </article>
+            <article>
+              <h3 class="major">Backend + HMI</h3>
+              <p>
+                The backend uses object-oriented Python with components, stations, quality flags, defect reasons,
+                buffer bins, and final inspection logic. The operator HMI is built with Tkinter and includes Start,
+                Stop, Reset, counters, alarm status, temperature control, and a rejection log.
+              </p>
+            </article>
+            <article>
+              <h3 class="major">Telemetry + Maintenance</h3>
+              <p>
+                Docker runs InfluxDB and Grafana. A producer script sends live values such as battery temperature,
+                machine state, total drones, and defects. A separate CMMS page shows maintenance health, work orders,
+                and station issues.
+              </p>
+            </article>
+          </section>
+
+          <section>
+            <h3 class="major">Tools Used</h3>
+            <p>
+              VS Code, Python, Tkinter, Git, GitHub, Docker, InfluxDB, Grafana, Flask, and GitHub Pages.
+            </p>
+            <ul class="actions">
+              <li><a class="button primary" href="https://github.com/waging-warr1or/drone-production-line" target="_blank">View Repository</a></li>
+              <li><a class="button" href="index.html">Back to Portfolio</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.scrollex.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
